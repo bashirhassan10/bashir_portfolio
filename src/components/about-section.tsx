@@ -1,22 +1,9 @@
 export function AboutSection({
   name,
-  role,
-  bio,
-  location,
-  email,
   linkedin,
-  skills,
 }: {
   name: string;
-  role: string;
-  bio: string;
-  location: string;
-  email: string;
   linkedin: string;
-  skills?: Array<{
-    category: string;
-    items: string[];
-  }>;
 }) {
   return (
     <section id="about" className="about-section">
@@ -29,7 +16,7 @@ export function AboutSection({
           <div className="hero-portrait">
             <div className="portrait-frame">
               {/* Image moved to page.tsx */}
-              <div className="portrait-placeholder" alt={name}>
+              <div className="portrait-placeholder" role="img" aria-label={`${name} monogram`}>
                 <span>{name}</span>
                 <span>THE PERSON BEHIND THE CODE ↗</span>
               </div>
@@ -57,10 +44,10 @@ export function AboutSection({
             clear, and help people move forward.
           </p>
           <p>
-            Today, I'm a backend-focused software engineer working across Go,
+            Today, I&apos;m a backend-focused software engineer working across Go,
             Python, databases, web interfaces and AI integrations. My work spans
             learning platforms, everyday finance, voice-driven inventory and
-            multi-agent development workflows.
+            AI workflow development.
           </p>
           <p>
             I bring the same attention to a small interface detail as I do to the

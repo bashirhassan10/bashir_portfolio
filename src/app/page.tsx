@@ -1,41 +1,25 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { Hero } from "@/components/hero";
-import { WorkSection } from "@/components/work-section";
-import { AboutSection } from "@/components/about-section";
-import { ServicesSection } from "@/components/services-section";
-import { ProcessSection } from "@/components/process-section";
-import { services } from "@/lib/portfolio";
+import { profile, services } from "@/lib/portfolio";
 import { ProjectGrid } from "@/components/project-grid";
 import { ActivitySection } from "@/components/activity-section";
 import { ContactSection } from "@/components/contact-section";
 
-const name = "Bashir Hassan";
+const name = profile.name;
 const role = "Full Stack Software Developer";
-const description = "Backend and command-line software developer with a National Diploma in Computer Science and hands-on experience building applications in Go (Golang) and Python, alongside working knowledge of TypeScript and Git. Experienced in developing CLI tools, data structures and algorithms solutions, interactive applications, and live web systems, with a disciplined focus on clean structure, testing, and practical problem-solving.";
-
-export const metadata: Metadata = {
-  title: `${name} — Full Stack Software Developer`,
-  description: description,
-};
 
 export default function Home() {
   return (
     <main id="main-content" className="motion-home">
-      <section className="hero container">
+      <section id="top" className="hero container">
         <div className="hero-copy">
           <p className="hero-eyebrow">
             <span className="status-dot" /> GO · PYTHON · APPLIED AI
           </p>
-          <p className="hero-greeting">Hello, I'm</p>
+          <p className="hero-greeting">Hello, I&apos;m</p>
           <h1><span className="gradient-name">{name}.</span></h1>
-          <p className="hero-role">
-            <span className="sr-only">Full Stack Software Developer</span>
-            {role}
-          </p>
+          <p className="hero-role">{role}</p>
           <p className="hero-description">
-            I'm a backend-focused software engineer building web applications,
+            I&apos;m a backend-focused software engineer building web applications,
             reliable APIs, and AI workflows. From the first database table to the
             interface people use, I connect the pieces and ship the product.
           </p>
@@ -63,11 +47,11 @@ export default function Home() {
           Discover my work <span aria-hidden="true">↓</span>
         </a>
       </section>
-      <div className="container proof-strip" aria-label="Explore my engineering work">
-        <Link href="#work"><span>PRODUCT ENGINEERING</span><strong>Learning, connected.</strong><small>L2EStudyLink · Go & PostgreSQL ↗</small></Link>
-        <Link href="/work/multi-agent-orchestrator"><span>AI & AUTOMATION</span><strong>Workflows with boundaries.</strong><small>Agent coordination · Explore the approach ↗</small></Link>
+      <nav className="container proof-strip" aria-label="Explore my engineering work">
+        <Link href="/work/football-team-network"><span>PRODUCT ENGINEERING</span><strong>Football, organized.</strong><small>Football Team Network · Go &amp; PostgreSQL ↗</small></Link>
+        <Link href="/work/ASCII-ART--updating"><span>AI &amp; AUTOMATION</span><strong>Workflows with boundaries.</strong><small>ASCII Art Updating · Python &amp; LangGraph ↗</small></Link>
         <a href="#services"><span>FROM BUILD TO DELIVERY</span><strong>A clear next step.</strong><small>APIs, integrations & product development ↗</small></a>
-      </div>
+      </nav>
       <div className="expertise-strip">
         <div className="container">
           <span>FROM INTERFACE TO INFRASTRUCTURE</span>
@@ -101,13 +85,10 @@ export default function Home() {
             </h2>
           <div className="hero-portrait">
             <div className="portrait-frame">
-              <Image
-                src="/photo.jpeg"
-                alt="Bashir Hassan, software engineer and product builder"
-                width={640}
-                height={640}
-                sizes="(max-width: 760px) 85vw, 330px"
-              />
+              <div className="portrait-art" role="img" aria-label="Bashir Hassan monogram">
+                <span aria-hidden="true">BH</span>
+                <small>SOFTWARE · PRODUCT · SYSTEMS</small>
+              </div>
               <div className="portrait-caption">
                 <span>Bashir Hassan</span>
                 <span>THE PERSON BEHIND THE CODE ↗</span>

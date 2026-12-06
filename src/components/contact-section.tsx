@@ -7,7 +7,6 @@ export function ContactSection() {
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
-  const [opened, setOpened] = useState(false);
   const href = `mailto:${profile.email}?subject=${encodeURIComponent(`Project enquiry: ${service}`)}&body=${encodeURIComponent(`Hi bashirhassan10,\n\nI'm interested in ${service.toLowerCase()}.\n\n${message}\n\nMy preferred timeline:\nMy budget range:\n\nBest,\n`)}`;
   async function copy() {
     try {
@@ -32,7 +31,7 @@ export function ContactSection() {
           </h2>
           <p className="contact-intro">
             Tell me where you are, what you need, and what success looks like.
-            Let's work out the next step.
+            Let&apos;s work out the next step.
           </p>
           <a className="email-link" href={`mailto:${profile.email}`}>
             {profile.email} ↗
@@ -59,11 +58,12 @@ export function ContactSection() {
         </div>
         <div className="enquiry">
           <h3>What are you working on?</h3>
-          <div className="service-options">
-            <button aria-pressed="true">A new product</button>
-            <button aria-pressed="false">An integration</button>
-            <button aria-pressed="false">AI & automation</button>
-            <button aria-pressed="false">An existing app</button>
+          <div className="service-options" role="group" aria-label="Project type">
+            {["A new product", "An integration", "AI & automation", "An existing app"].map((option) => (
+              <button key={option} type="button" aria-pressed={service === option} onClick={() => setService(option)}>
+                {option}
+              </button>
+            ))}
           </div>
           <label htmlFor="project-brief" className="sr-only">
             A little about your project
@@ -71,6 +71,8 @@ export function ContactSection() {
           <textarea
             id="project-brief"
             name="project-brief"
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
             maxLength={1500}
             rows={4}
             placeholder="The problem, the people it helps, and what you'd like to build…"
@@ -78,10 +80,8 @@ export function ContactSection() {
           <a
             href={href}
             className="button button-accent mt-4 w-full"
-            target="_blank"
-            rel="noopener noreferrer"
           >
-            Let's start a conversation <span>↗</span>
+            Let&apos;s start a conversation <span>↗</span>
           </a>
           <p className="form-note mt-2 text-zinc-400 dark:text-zinc-600">
             Opens your email app with a ready-to-edit brief. Nothing is submitted

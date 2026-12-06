@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import AnimatedRole from "./animated-role";
 
 export function Hero() {
   const [dark, setDark] = useState(true);

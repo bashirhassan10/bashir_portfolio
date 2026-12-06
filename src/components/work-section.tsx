@@ -1,4 +1,3 @@
-import { projects, profile } from "@/lib/portfolio";
 import { ProjectGrid } from "./project-grid";
 
 export function WorkSection() {

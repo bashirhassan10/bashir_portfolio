@@ -23,6 +23,7 @@ export type Project = {
   problem: string;
   approach: string[];
   outcome: string;
+  next?: string;
   accent: string;
   mark: string;
 };
@@ -63,20 +64,20 @@ export const projects: Project[] = [
     slug: "bashir_portfolio",
     name: "Bashir Portfolio",
     category: "Product engineering",
-    subtitle: "Personal portfolio website",
+    subtitle: "Software engineering portfolio",
     description:
-      "My personal portfolio showcasing projects, skills, and experience as a Full Stack Software Developer.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
+      "A personal portfolio presenting software projects, technical skills, and the thinking behind selected work.",
+    stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "React"],
     repo: "https://github.com/bashirhassan10/bashir_portfolio",
-    status: "Published",
+    status: "In development",
     role: "Full Stack Developer",
-    problem: "Need a personal website to showcase projects and skills.",
+    problem: "Present a growing collection of software projects clearly and make it easy to explore the code and approach behind each one.",
     approach: [
-      "Built with Next.js 14 App Router",
-      "Tailwind CSS custom configuration",
-      "Responsive design with mobile-first approach",
+      "Built with the Next.js App Router and TypeScript",
+      "Created a responsive project catalogue with category filters",
+      "Added case study pages with source links and project context",
     ],
-    outcome: "Portfolio website running at localhost:3000, replicating emmanueleyung.vercel.app design.",
+    outcome: "A responsive portfolio for presenting Bashir's software work, skills, and contact details.",
     next: "Deploy to Vercel for public access.",
     accent: "lavender",
     mark: "BP",
@@ -382,7 +383,7 @@ export const projects: Project[] = [
     description:
       "A content formatting utility for fixing articles and quotes in written text.",
     stack: ["Go", "Python", "HTTPS APIs"],
-    repo: "https://github.com/bashirhassan10/fix-Articles-and-Quotes.",
+    repo: "https://github.com/bashirhassan10/fix-Articles-and-Quotes",
     status: "Experimental",
     role: "Developer",
     problem: "Written content often has article and quote formatting issues that need automated fixing.",

@@ -15,13 +15,15 @@ export function ProjectVisual({
     <div className={`project-art ${accent}`} aria-hidden="true">
       <div className="art-grid" />
       <span className="art-label">
-        {slug === "listenledger"
-          ? "CONVERSATION → RECORD"
-          : slug === "l2estudylink"
-            ? "PLAN. LEARN. REFLECT."
-            : slug === "multi-agent-orchestrator"
+        {slug === "ASCII-Art"
+          ? "SPEAK → REVIEW → RECORD"
+          : slug === "ASCII-ART-recoding"
+            ? "AGREE → RECORD → SETTLE"
+            : slug === "ASCII-ART--updating"
               ? "PLAN → DELEGATE → VALIDATE"
-              : "BUILT WITH INTENTION"}
+              : slug === "football-team-network"
+                ? "TEAMS → PLAYERS → MATCHES"
+                : "BUILT WITH INTENTION"}
       </span>
       <span className="art-mark">
         {mark}
@@ -31,7 +33,7 @@ export function ProjectVisual({
         <span>{slug.replaceAll("-", " / ")}</span>
         <span>↗</span>
       </div>
-      {slug === "listenledger" && (
+      {slug === "ASCII-Art" && (
         <div className="waveform">
           {Array.from({ length: 25 }, (_, i) => (
             <i key={i} style={{ height: `${12 + ((i * 17) % 49)}px` }} />
@@ -44,7 +46,12 @@ export function ProjectVisual({
 export function ProjectGrid() {
   const [filter, setFilter] = useState("All work");
   const [expanded, setExpanded] = useState(false);
-  const featuredSlugs = ["l2estudylink", "multi-agent-orchestrator", "listenledger", "crdledger"];
+  const featuredSlugs = [
+    "ASCII-Art",
+    "ASCII-ART-recoding",
+    "football-team-network",
+    "ASCII-ART--updating",
+  ];
   const catalogue = filter === "All work" && !expanded
     ? featuredSlugs.flatMap((slug) => projects.filter((project) => project.slug === slug))
     : projects;

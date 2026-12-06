@@ -12,7 +12,7 @@
     --line: #d4dfed;
     --accent: #066b91;
     --lime: #8de2f3;
-    --font-sans: Arial, Helvetica, sans-serif;
+    --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
     --font-serif: Georgia, "Times New Roman", serif;
     scroll-behavior: smooth;
     scroll-padding-top: 100px;
@@ -1428,6 +1428,95 @@
       animation: none !important;
       transition: none !important;
     }
+  }
+}
+
+.site-nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.site-nav .navigation {
+  margin-left: auto;
+}
+.site-nav .nav-contact {
+  white-space: nowrap;
+}
+.portrait-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 72% 25%, #8de2f355, transparent 28%),
+    radial-gradient(circle at 25% 75%, #9f8be955, transparent 34%),
+    linear-gradient(145deg, #12233c, #1d3852 58%, #0d1b30);
+  color: #edf6ff;
+}
+.portrait-art::before,
+.portrait-art::after {
+  content: "";
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border: 1px solid #dff6ff35;
+  border-radius: 50%;
+}
+.portrait-art::after {
+  width: 48%;
+  border-style: dashed;
+  transform: rotate(26deg);
+}
+.portrait-art > span {
+  z-index: 1;
+  font-size: clamp(90px, 14vw, 170px);
+  font-weight: 650;
+  letter-spacing: -0.12em;
+  padding-right: 0.12em;
+  color: #d8f8ff;
+  text-shadow: 0 12px 50px #52d7ff55;
+}
+.portrait-art small {
+  z-index: 1;
+  font: 9px monospace;
+  letter-spacing: 0.14em;
+  color: #c3d9eb;
+}
+.case-stack {
+  margin-top: 18px;
+  color: var(--accent);
+  font: 12px monospace;
+}
+@media (max-width: 760px) {
+  .site-nav {
+    min-height: 72px;
+    padding-block: 12px;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+  .site-nav .wordmark {
+    font-size: 26px;
+  }
+  .site-nav .navigation {
+    order: 3;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 12px;
+  }
+  .site-nav .navigation a {
+    padding: 8px 0 2px;
+  }
+  .site-nav .nav-contact {
+    margin-left: auto;
+    padding: 9px 13px;
+    font-size: 12px;
   }
 }
 
